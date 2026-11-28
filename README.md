@@ -18,3 +18,5 @@ Requirements: Docker with Docker Compose, pnpm.
 3. Open the API documentation at http://localhost:3000/docs
 
 Changes in `apps/api/src` reload automatically. Stop the app with `Ctrl+C`.
+
+To follow the API logs from another terminal, run `pnpm logs:api`.

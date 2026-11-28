@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "docker compose up --build --renew-anon-volumes",
+    "logs:api": "docker compose logs --follow --tail 100 --no-log-prefix api",
     "lint": "turbo run lint",
     "check-types": "turbo run check-types",
     "test": "turbo run test",

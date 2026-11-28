@@ -43,6 +43,11 @@ We will follow the Execution Plan defined @PLAN.md step by step with me reviewin
 
 # Commands
 
+- `pnpm dev` - build and start all containers with hot reload
+- `pnpm logs:api` - follow the API container logs
+- `pnpm format` / `pnpm format:check` - format / check formatting with Prettier
+- `docker compose exec api pnpm check-types` - type check inside the running API container
+
 # Other
 
 - Treat this (and all AGENTS.md) as a "living document". We'll be modifying it during the developments, always ask before proposing any modification.

@@ -1,6 +1,7 @@
 import fastifySwagger from "@fastify/swagger"
 import fastifySwaggerUserInterface from "@fastify/swagger-ui"
-import Fastify from "fastify"
+import { randomUUID } from "node:crypto"
+import Fastify, { LogController } from "fastify"
 import {
   jsonSchemaTransform,
   serializerCompiler,
@@ -8,10 +9,19 @@ import {
   type ZodTypeProvider,
 } from "fastify-type-provider-zod"
 import type { Config } from "./config"
+import { createLoggerOptions } from "./logger"
 import { healthRouter } from "./routers/healthRouter"
 
-export async function buildApp(config: Pick<Config, "logLevel">) {
-  const app = Fastify({ logger: { level: config.logLevel } }).withTypeProvider<ZodTypeProvider>()
+export async function buildApp(config: Pick<Config, "logLevel" | "logFormat">) {
+  const app = Fastify({
+    logger: createLoggerOptions(config),
+    genReqId: () => randomUUID(),
+    logController: new LogController({ requestIdLogLabel: "requestId" }),
+  }).withTypeProvider<ZodTypeProvider>()
+
+  app.addHook("onRequest", async (request, reply) => {
+    reply.header("x-request-id", request.id)
+  })
 
   app.setValidatorCompiler(validatorCompiler)
   app.setSerializerCompiler(serializerCompiler)
