@@ -6,12 +6,17 @@ const app = await buildApp(config)
 
 async function shutDown(signal: NodeJS.Signals) {
   app.log.info({ signal }, "Shutting down")
-  await app.close()
-  process.exit(0)
+  try {
+    await app.close()
+    process.exit(0)
+  } catch (error) {
+    app.log.fatal(error, "Failed to shut down gracefully")
+    process.exit(1)
+  }
 }
 
-process.once("SIGTERM", shutDown)
-process.once("SIGINT", shutDown)
+process.once("SIGTERM", (signal) => void shutDown(signal))
+process.once("SIGINT", (signal) => void shutDown(signal))
 
 try {
   await app.listen({ host: config.host, port: config.port })

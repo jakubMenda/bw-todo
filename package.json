@@ -10,6 +10,7 @@
     "dev": "docker compose up --build --renew-anon-volumes",
     "logs:api": "docker compose logs --follow --tail 100 --no-log-prefix api",
     "lint": "turbo run lint",
+    "lint:fix": "turbo run lint:fix",
     "check-types": "turbo run check-types",
     "test": "turbo run test",
     "format": "prettier --write .",

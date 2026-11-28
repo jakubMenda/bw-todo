@@ -24,7 +24,7 @@ We will follow the Execution Plan defined @PLAN.md step by step with me reviewin
 - apps/api is communicating to a postgres database set up through docker-compose.yml
 - Database migrations run in a separate one-off docker-compose service before the API starts
 - apps/frontend is Next.js frontend, running on localhost:3001. It reaches the API through a Next.js rewrite rule, so the browser only talks to a single origin (no CORS)
-- ESLint uses a common shared config which the apps extend
+- ESLint uses a common shared config (packages/eslint-config) which the apps extend
 
 ## Development Guidelines
 
@@ -46,6 +46,7 @@ We will follow the Execution Plan defined @PLAN.md step by step with me reviewin
 - `pnpm dev` - build and start all containers with hot reload
 - `pnpm logs:api` - follow the API container logs
 - `pnpm format` / `pnpm format:check` - format / check formatting with Prettier
+- `docker compose exec api pnpm lint` / `docker compose exec api pnpm lint:fix` - lint / lint and autofix inside the running API container
 - `docker compose exec api pnpm check-types` - type check inside the running API container
 
 # Other

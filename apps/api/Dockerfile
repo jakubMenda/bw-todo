@@ -1,5 +1,7 @@
 FROM node:26.13.1-alpine
 
+ENV TURBO_TELEMETRY_DISABLED=1
+
 RUN npm install --global pnpm@12.24.0
 
 WORKDIR /app
@@ -8,6 +10,7 @@ USER node
 
 COPY --chown=node:node package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY --chown=node:node apps/api/package.json apps/api/
+COPY --chown=node:node packages/eslint-config/package.json packages/eslint-config/
 
 RUN pnpm install --frozen-lockfile --filter bw-todo --filter "@bw-todo/api..."
 
