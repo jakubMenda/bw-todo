@@ -1,15 +1,29 @@
 "use client"
 
-import { useState } from "react"
+import type { TaskPriority, TaskStatus } from "@bw-todo/domain"
 import { TaskList } from "@/components/TaskList/TaskList"
 import { TaskPagination } from "@/components/TaskPagination/TaskPagination"
 import { useTasks } from "@/hooks/useTasks"
 
 const pageSize = 10
 
-export function TaskListContainer() {
-  const [page, setPage] = useState(1)
-  const { data, isPending, isError } = useTasks({ page, pageSize })
+const emptyMessages: Record<TaskStatus, string> = {
+  ACTIVE: "No active tasks. Enjoy the ride!",
+  DONE: "No finished tasks yet.",
+  EXPIRED: "No overdue tasks. Nice!",
+}
+
+type TaskListContainerProps = {
+  status: TaskStatus
+  priority: TaskPriority | null
+  search: string
+  page: number
+  onPageChange: (page: number) => void
+}
+
+export function TaskListContainer({ status, priority, search, page, onPageChange }: TaskListContainerProps) {
+  const { data, isPending, isError } = useTasks({ status, priority, search, page, pageSize })
+  const hasFilters = priority !== null || search !== ""
 
   if (isPending) {
     return <p className="text-muted-foreground">Loading your tasks…</p>
@@ -20,13 +34,15 @@ export function TaskListContainer() {
   }
 
   if (data.totalCount === 0) {
-    return <p className="text-muted-foreground">No tasks yet. Create your first one!</p>
+    return (
+      <p className="text-muted-foreground">{hasFilters ? "No tasks match your filters." : emptyMessages[status]}</p>
+    )
   }
 
   return (
     <div className="flex flex-col gap-6">
       <TaskList tasks={data.items} />
-      {data.totalPages > 1 && <TaskPagination page={page} totalPages={data.totalPages} onPageChange={setPage} />}
+      {data.totalPages > 1 && <TaskPagination page={page} totalPages={data.totalPages} onPageChange={onPageChange} />}
     </div>
   )
 }

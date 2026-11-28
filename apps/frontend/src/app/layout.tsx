@@ -1,6 +1,7 @@
 import { cn } from "cn"
 import type { Metadata } from "next"
 import { Fredoka } from "next/font/google"
+import { NuqsAdapter } from "nuqs/adapters/next/app"
 import type { ReactNode } from "react"
 import { QueryProvider } from "@/components/QueryProvider/QueryProvider"
 import { Toaster } from "@/components/Toaster/Toaster"
@@ -17,7 +18,9 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   return (
     <html lang="en" className={cn("font-sans", fredoka.variable)}>
       <body>
-        <QueryProvider>{children}</QueryProvider>
+        <NuqsAdapter>
+          <QueryProvider>{children}</QueryProvider>
+        </NuqsAdapter>
         <Toaster position="top-center" richColors />
       </body>
     </html>

@@ -1,5 +1,7 @@
+import { Suspense } from "react"
 import { CreateTaskDialog } from "@/components/CreateTaskDialog/CreateTaskDialog"
-import { TaskListContainer } from "@/components/TaskListContainer/TaskListContainer"
+import { TaskOverviewContainer } from "@/components/TaskOverviewContainer/TaskOverviewContainer"
+import { TaskTabsContainer } from "@/components/TaskTabsContainer/TaskTabsContainer"
 
 export default function HomePage() {
   return (
@@ -8,7 +10,10 @@ export default function HomePage() {
         <h1 className="text-3xl font-semibold">Your tasks</h1>
         <CreateTaskDialog />
       </div>
-      <TaskListContainer />
+      <TaskOverviewContainer />
+      <Suspense>
+        <TaskTabsContainer />
+      </Suspense>
     </main>
   )
 }
