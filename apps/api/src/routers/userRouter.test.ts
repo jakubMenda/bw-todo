@@ -64,7 +64,7 @@ describe("GET /api/users/me", () => {
     const response = await getMe({ [accessTokenCookieName]: expiredAccessToken })
 
     expect(response.statusCode).toBe(401)
-    expect(response.json()).toMatchObject({ code: "FST_JWT_AUTHORIZATION_TOKEN_EXPIRED" })
+    expect(response.json()).toStrictEqual({ statusCode: 401, error: "Unauthorized", message: "Unauthorized" })
   })
 
   it("responds 401 when the user no longer exists", async () => {

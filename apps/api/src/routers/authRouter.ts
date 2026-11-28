@@ -67,7 +67,7 @@ export const authRouter: FastifyPluginCallbackZod<AuthRouterOptions> = (app, { a
       const refreshToken = request.cookies[refreshTokenCookieName]
       try {
         if (refreshToken === undefined) {
-          throw new UnauthorizedError("Missing refresh token")
+          throw new UnauthorizedError()
         }
         const session = await authService.refresh(refreshToken)
         return await startSession(reply, session)

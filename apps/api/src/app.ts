@@ -15,6 +15,7 @@ import { accessTokenLifetimeInSeconds, toAuthenticatedUser } from "./auth/access
 import { accessTokenCookieName } from "./auth/authCookies"
 import { createAuthService } from "./auth/authService"
 import type { Config } from "./config"
+import { registerErrorHandling } from "./errorHandling"
 import { createLoggerOptions } from "./logger"
 import type { RefreshTokenRepository } from "./repositories/refreshTokenRepository"
 import type { TaskRepository } from "./repositories/taskRepository"
@@ -62,6 +63,7 @@ export async function buildApp(dependencies: AppDependencies) {
 
   app.setValidatorCompiler(validatorCompiler)
   app.setSerializerCompiler(serializerCompiler)
+  registerErrorHandling(app)
 
   await app.register(fastifyCookie)
   await app.register(fastifyJwt, {

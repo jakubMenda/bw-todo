@@ -1,4 +1,5 @@
 export * from "./auth"
+export * from "./error"
 export * from "./refreshToken"
 export * from "./task"
 export * from "./user"

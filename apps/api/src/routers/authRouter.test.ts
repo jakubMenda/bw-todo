@@ -122,13 +122,18 @@ describe("auth router", () => {
       expect(findCookie(response, refreshTokenCookieName)).toBeDefined()
     })
 
-    it("responds 401 with the same message for a wrong password and an unknown email", async () => {
+    it("responds 404 with the same body for a wrong password and an unknown email", async () => {
       const wrongPasswordResponse = await signIn({ ...credentials, password: "Wr0ng!password" })
       const unknownEmailResponse = await signIn({ ...credentials, email: "nobody@example.com" })
 
-      expect(wrongPasswordResponse.statusCode).toBe(401)
-      expect(unknownEmailResponse.statusCode).toBe(401)
-      expect(wrongPasswordResponse.json()).toStrictEqual(unknownEmailResponse.json())
+      expect(wrongPasswordResponse.statusCode).toBe(404)
+      expect(unknownEmailResponse.statusCode).toBe(404)
+      expect(wrongPasswordResponse.json()).toStrictEqual({
+        statusCode: 404,
+        error: "Not Found",
+        message: "Invalid email or password",
+      })
+      expect(unknownEmailResponse.json()).toStrictEqual(wrongPasswordResponse.json())
       expect(findCookie(wrongPasswordResponse, accessTokenCookieName)).toBeUndefined()
     })
   })

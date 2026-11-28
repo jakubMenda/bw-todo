@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto"
 import type { SignInRequest, SignUpRequest, User } from "@bw-todo/domain"
-import { UnauthorizedError } from "../errors"
+import { NotFoundError, UnauthorizedError } from "../errors"
 import type { RefreshTokenRepository } from "../repositories/refreshTokenRepository"
 import type { UserRepository } from "../repositories/userRepository"
 import { hashPassword, verifyPassword } from "./passwordHashing"
@@ -23,7 +23,6 @@ export type AuthServiceDependencies = {
 }
 
 const invalidCredentialsMessage = "Invalid email or password"
-const invalidRefreshTokenMessage = "Invalid refresh token"
 
 export function createAuthService({ userRepository, refreshTokenRepository, currentDate }: AuthServiceDependencies) {
   const dummyPasswordHash = hashPassword(randomBytes(16).toString("hex"))
@@ -40,7 +39,7 @@ export function createAuthService({ userRepository, refreshTokenRepository, curr
 
   async function revokeAllSessionsAndReject(userId: string): Promise<never> {
     await refreshTokenRepository.revokeAllActiveForUser(userId, currentDate())
-    throw new UnauthorizedError(invalidRefreshTokenMessage)
+    throw new UnauthorizedError()
   }
 
   return {
@@ -57,7 +56,7 @@ export function createAuthService({ userRepository, refreshTokenRepository, curr
 
       if (!userWithPasswordHash) {
         await verifyPassword(password, await dummyPasswordHash)
-        throw new UnauthorizedError(invalidCredentialsMessage)
+        throw new NotFoundError(invalidCredentialsMessage)
       }
 
       const { passwordHash, ...user } = userWithPasswordHash
@@ -65,7 +64,7 @@ export function createAuthService({ userRepository, refreshTokenRepository, curr
       const isPasswordValid = await verifyPassword(password, passwordHash)
 
       if (!isPasswordValid) {
-        throw new UnauthorizedError(invalidCredentialsMessage)
+        throw new NotFoundError(invalidCredentialsMessage)
       }
 
       const refreshToken = await issueRefreshToken(user.id)
@@ -77,7 +76,7 @@ export function createAuthService({ userRepository, refreshTokenRepository, curr
       const storedRefreshToken = await refreshTokenRepository.findByTokenHash(hashRefreshToken(refreshToken))
 
       if (!storedRefreshToken) {
-        throw new UnauthorizedError(invalidRefreshTokenMessage)
+        throw new UnauthorizedError()
       }
 
       const status = getRefreshTokenStatus(storedRefreshToken, currentDate())
@@ -86,7 +85,7 @@ export function createAuthService({ userRepository, refreshTokenRepository, curr
       }
 
       if (status === "expired") {
-        throw new UnauthorizedError(invalidRefreshTokenMessage)
+        throw new UnauthorizedError()
       }
 
       const wasRevokedNow = await refreshTokenRepository.revokeIfActive(storedRefreshToken.id, currentDate())
@@ -98,7 +97,7 @@ export function createAuthService({ userRepository, refreshTokenRepository, curr
       const user = await userRepository.findById(storedRefreshToken.userId)
 
       if (!user) {
-        throw new UnauthorizedError(invalidRefreshTokenMessage)
+        throw new UnauthorizedError()
       }
 
       const newRefreshToken = await issueRefreshToken(user.id)
