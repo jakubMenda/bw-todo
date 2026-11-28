@@ -13,6 +13,7 @@ import { taskPriorityDetails } from "@/lib/taskPriorities"
 type TaskListItemProps = {
   task: TaskResponse
   onDoneChange?: ((isDone: boolean) => void) | undefined
+  isUpdatingDone?: boolean
   onEdit?: (() => void) | undefined
   onDelete?: (() => void) | undefined
 }
@@ -27,7 +28,7 @@ function TaskDueDate({ dueDate, isExpired }: { dueDate: string; isExpired: boole
   )
 }
 
-export function TaskListItem({ task, onDoneChange, onEdit, onDelete }: TaskListItemProps) {
+export function TaskListItem({ task, onDoneChange, isUpdatingDone = false, onEdit, onDelete }: TaskListItemProps) {
   const priority = taskPriorityDetails[task.priority]
   const priorityTitle = `${priority.label} priority`
 
@@ -39,7 +40,7 @@ export function TaskListItem({ task, onDoneChange, onEdit, onDelete }: TaskListI
         </span>
         <Checkbox
           checked={task.isDone}
-          disabled={onDoneChange === undefined}
+          disabled={onDoneChange === undefined || isUpdatingDone}
           onCheckedChange={(checked) => onDoneChange?.(checked === true)}
           aria-label={task.isDone ? `Mark "${task.name}" as not done` : `Mark "${task.name}" as done`}
           className="size-6"

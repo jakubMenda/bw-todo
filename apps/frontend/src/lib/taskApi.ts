@@ -5,6 +5,7 @@ import {
   type CreateTaskRequest,
   type TaskPriority,
   type TaskStatus,
+  type UpdateTaskRequest,
 } from "@bw-todo/domain"
 import { fetchJson } from "./apiClient"
 
@@ -46,4 +47,8 @@ export function getTaskSummary() {
 
 export function createTask(request: CreateTaskRequest) {
   return fetchJson("/api/tasks", taskResponseSchema, { method: "POST", body: request })
+}
+
+export function updateTask(id: string, request: UpdateTaskRequest) {
+  return fetchJson(`/api/tasks/${encodeURIComponent(id)}`, taskResponseSchema, { method: "PATCH", body: request })
 }

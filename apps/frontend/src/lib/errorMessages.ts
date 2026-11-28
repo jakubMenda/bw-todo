@@ -27,3 +27,8 @@ export const signUpErrorMessages: MessagesByStatus = {
 export const taskMutationErrorMessages: MessagesByStatus = {
   400: "Please check the task details you entered.",
 }
+
+export const taskUpdateErrorMessages: MessagesByStatus = {
+  ...taskMutationErrorMessages,
+  404: "This task no longer exists.",
+}

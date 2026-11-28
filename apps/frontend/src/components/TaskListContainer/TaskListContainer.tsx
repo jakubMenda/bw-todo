@@ -3,6 +3,7 @@
 import type { TaskPriority, TaskStatus } from "@bw-todo/domain"
 import { TaskList } from "@/components/TaskList/TaskList"
 import { TaskPagination } from "@/components/TaskPagination/TaskPagination"
+import { useSetTaskDone } from "@/hooks/useSetTaskDone"
 import { useTasks } from "@/hooks/useTasks"
 
 const pageSize = 10
@@ -23,7 +24,9 @@ type TaskListContainerProps = {
 
 export function TaskListContainer({ status, priority, search, page, onPageChange }: TaskListContainerProps) {
   const { data, isPending, isError } = useTasks({ status, priority, search, page, pageSize })
+  const setTaskDoneMutation = useSetTaskDone()
   const hasFilters = priority !== null || search !== ""
+  const updatingDoneTaskId = setTaskDoneMutation.isPending ? setTaskDoneMutation.variables.taskId : undefined
 
   if (isPending) {
     return <p className="text-muted-foreground">Loading your tasks…</p>
@@ -41,7 +44,13 @@ export function TaskListContainer({ status, priority, search, page, onPageChange
 
   return (
     <div className="flex flex-col gap-6">
-      <TaskList tasks={data.items} />
+      <TaskList
+        tasks={data.items}
+        onDoneChange={(taskId, isDone) => {
+          setTaskDoneMutation.mutate({ taskId, isDone })
+        }}
+        updatingDoneTaskId={updatingDoneTaskId}
+      />
       {data.totalPages > 1 && <TaskPagination page={page} totalPages={data.totalPages} onPageChange={onPageChange} />}
     </div>
   )
