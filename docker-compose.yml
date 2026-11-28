@@ -48,5 +48,22 @@ services:
       migrate:
         condition: service_completed_successfully
 
+  frontend:
+    build:
+      context: .
+      dockerfile: apps/frontend/Dockerfile
+    image: bw-todo-frontend-dev
+    init: true
+    ports:
+      - "127.0.0.1:3001:3001"
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/apps/frontend/node_modules
+      - /app/apps/frontend/.next
+      - /app/packages/domain/node_modules
+      - /app/packages/eslint-config/node_modules
+      - /app/packages/utils/node_modules
+
 volumes:
   postgres-data:

@@ -47,8 +47,9 @@ We will follow the Execution Plan defined @PLAN.md step by step with me reviewin
 - `pnpm dev` - build and start all containers with hot reload
 - `pnpm logs:api` - follow the API container logs
 - `pnpm format` / `pnpm format:check` - format / check formatting with Prettier
-- `docker compose exec api pnpm lint` / `docker compose exec api pnpm lint:fix` - lint / lint and autofix inside the running API container
-- `docker compose exec api pnpm check-types` - type check inside the running API container
+- `pnpm logs:frontend` - follow the frontend container logs
+- `docker compose exec api pnpm turbo run lint check-types --filter="@bw-todo/api..."` - lint and type check the API and the packages it uses. Each container only has its own app's dependencies installed, so always scope turbo with `--filter` (`lint:fix` works the same way)
+- `docker compose exec frontend pnpm turbo run lint check-types --filter="@bw-todo/frontend..."` - the same for the frontend
 - `docker compose exec api pnpm test` - run the tests inside the running API container
 - `pnpm db:generate --name=<migration_name>` - generate a new migration from the drizzle schema changes
 - `pnpm db:migrate` - apply pending migrations (also runs automatically on `pnpm dev` through the `migrate` service)

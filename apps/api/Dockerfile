@@ -1,6 +1,7 @@
 FROM node:26.13.1-alpine
 
 ENV TURBO_TELEMETRY_DISABLED=1
+ENV PNPM_CONFIG_STORE_DIR=/app/node_modules/.pnpm-store
 
 RUN npm install --global pnpm@12.24.0
 
@@ -15,5 +16,7 @@ COPY --chown=node:node packages/eslint-config/package.json packages/eslint-confi
 COPY --chown=node:node packages/utils/package.json packages/utils/
 
 RUN pnpm install --frozen-lockfile --filter bw-todo --filter "@bw-todo/api..."
+
+RUN mkdir -p apps/api/node_modules packages/domain/node_modules packages/eslint-config/node_modules packages/utils/node_modules
 
 CMD ["pnpm", "--filter", "@bw-todo/api", "dev"]

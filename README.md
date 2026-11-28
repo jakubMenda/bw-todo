@@ -18,10 +18,10 @@ Requirements: Docker with Docker Compose, pnpm.
    pnpm dev
    ```
    Without pnpm on your machine, run `docker compose up --build --renew-anon-volumes` instead.
-3. Open the API documentation at http://localhost:3000/api/docs
+3. Open the app at http://localhost:3001 and the API documentation at http://localhost:3000/api/docs
 
-Changes in `apps/api/src` reload automatically. Stop the app with `Ctrl+C`.
+Changes in `apps/api/src`, `apps/frontend/src` and `packages/*` reload automatically. Stop the app with `Ctrl+C`.
 
-To follow the API logs from another terminal, run `pnpm logs:api`.
+To follow the logs from another terminal, run `pnpm logs:api` or `pnpm logs:frontend`.
 
 Database migrations run automatically on start. The database is reachable from your machine at `localhost:5432` (or `POSTGRES_HOST_PORT`) with the credentials from `.env`.
