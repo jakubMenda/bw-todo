@@ -2,6 +2,7 @@ import { buildApp } from "./app"
 import { parseConfig } from "./config"
 import { createDatabase, verifyDatabaseConnection } from "./database/database"
 import { createRefreshTokenRepository } from "./repositories/refreshTokenRepository"
+import { createTaskRepository } from "./repositories/taskRepository"
 import { createUserRepository } from "./repositories/userRepository"
 
 const config = parseConfig(process.env)
@@ -10,6 +11,8 @@ const app = await buildApp({
   config,
   userRepository: createUserRepository(database),
   refreshTokenRepository: createRefreshTokenRepository(database),
+  taskRepository: createTaskRepository(database),
+  currentDate: () => new Date(),
 })
 
 app.addHook("onClose", async () => {

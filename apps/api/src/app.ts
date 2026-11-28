@@ -17,32 +17,35 @@ import { createAuthService } from "./auth/authService"
 import type { Config } from "./config"
 import { createLoggerOptions } from "./logger"
 import type { RefreshTokenRepository } from "./repositories/refreshTokenRepository"
+import type { TaskRepository } from "./repositories/taskRepository"
 import type { UserRepository } from "./repositories/userRepository"
 import { authRouter } from "./routers/authRouter"
 import { healthRouter } from "./routers/healthRouter"
+import { taskRouter } from "./routers/taskRouter"
 import { userRouter } from "./routers/userRouter"
+import { createTaskService } from "./tasks/taskService"
 
 export type AppDependencies = {
   config: Pick<Config, "logLevel" | "logFormat" | "jwtSecret" | "cookieSecure">
   userRepository: UserRepository
   refreshTokenRepository: RefreshTokenRepository
+  taskRepository: TaskRepository
+  currentDate: () => Date
 }
 
 const apiPrefix = "/api"
 
 const apiRouter: FastifyPluginAsyncZod<AppDependencies> = async (
   app,
-  { config, userRepository, refreshTokenRepository },
+  { config, userRepository, refreshTokenRepository, taskRepository, currentDate },
 ) => {
-  const authService = createAuthService({
-    userRepository,
-    refreshTokenRepository,
-    currentDate: () => new Date(),
-  })
+  const authService = createAuthService({ userRepository, refreshTokenRepository, currentDate })
+  const taskService = createTaskService({ taskRepository, currentDate })
 
   await app.register(healthRouter)
   await app.register(authRouter, { prefix: "/auth", authService, cookieSecure: config.cookieSecure })
   await app.register(userRouter, { prefix: "/users", userRepository })
+  await app.register(taskRouter, { prefix: "/tasks", taskService })
 }
 
 export async function buildApp(dependencies: AppDependencies) {

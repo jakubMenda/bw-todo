@@ -63,7 +63,7 @@ export function createAuthService({ userRepository, refreshTokenRepository, curr
       const { passwordHash, ...user } = userWithPasswordHash
 
       const isPasswordValid = await verifyPassword(password, passwordHash)
-      
+
       if (!isPasswordValid) {
         throw new UnauthorizedError(invalidCredentialsMessage)
       }
@@ -75,7 +75,7 @@ export function createAuthService({ userRepository, refreshTokenRepository, curr
 
     async refresh(refreshToken: string): Promise<AuthSession> {
       const storedRefreshToken = await refreshTokenRepository.findByTokenHash(hashRefreshToken(refreshToken))
-      
+
       if (!storedRefreshToken) {
         throw new UnauthorizedError(invalidRefreshTokenMessage)
       }
@@ -90,13 +90,13 @@ export function createAuthService({ userRepository, refreshTokenRepository, curr
       }
 
       const wasRevokedNow = await refreshTokenRepository.revokeIfActive(storedRefreshToken.id, currentDate())
-      
+
       if (!wasRevokedNow) {
         return revokeAllSessionsAndReject(storedRefreshToken.userId)
       }
 
       const user = await userRepository.findById(storedRefreshToken.userId)
-      
+
       if (!user) {
         throw new UnauthorizedError(invalidRefreshTokenMessage)
       }
@@ -112,7 +112,7 @@ export function createAuthService({ userRepository, refreshTokenRepository, curr
       }
 
       const storedRefreshToken = await refreshTokenRepository.findByTokenHash(hashRefreshToken(refreshToken))
-      
+
       if (storedRefreshToken) {
         await refreshTokenRepository.revokeIfActive(storedRefreshToken.id, currentDate())
       }

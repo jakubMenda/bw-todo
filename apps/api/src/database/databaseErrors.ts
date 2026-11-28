@@ -22,6 +22,6 @@ function findPostgresError(error: unknown): PostgresError | undefined {
 
 export function isUniqueViolation(error: unknown, constraintName: string) {
   const postgresError = findPostgresError(error)
-  
+
   return postgresError?.code === uniqueViolationCode && postgresError.constraint === constraintName
 }

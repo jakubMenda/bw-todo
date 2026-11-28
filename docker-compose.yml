@@ -14,6 +14,7 @@ x-api-base: &api-base
     - /app/apps/api/node_modules
     - /app/packages/domain/node_modules
     - /app/packages/eslint-config/node_modules
+    - /app/packages/utils/node_modules
 
 services:
   postgres:

@@ -25,7 +25,7 @@ export function createUserRepository(database: Database) {
     async create(input: CreateUserInput): Promise<User> {
       try {
         const [row] = await database.insert(userTable).values(input).returning()
-        
+
         if (!row) {
           throw new Error("Inserting a user returned no row")
         }
@@ -33,7 +33,7 @@ export function createUserRepository(database: Database) {
         return toUser(row)
       } catch (error) {
         const isEmailAlreadyRegistered = isUniqueViolation(error, "user_email_unique")
-        
+
         if (isEmailAlreadyRegistered) {
           throw new ConflictError("Email is already registered")
         }
@@ -44,7 +44,7 @@ export function createUserRepository(database: Database) {
 
     async findById(id: string): Promise<User | undefined> {
       const [row] = await database.select().from(userTable).where(eq(userTable.id, id))
-      
+
       return row && toUser(row)
     },
 
@@ -53,8 +53,8 @@ export function createUserRepository(database: Database) {
         .select()
         .from(userTable)
         .where(eq(sql`lower(${userTable.email})`, email.toLowerCase()))
-      
-        return row && toUserWithPasswordHash(row)
+
+      return row && toUserWithPasswordHash(row)
     },
   }
 }

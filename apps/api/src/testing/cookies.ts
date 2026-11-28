@@ -6,7 +6,7 @@ export function findCookie(response: LightMyRequestResponse, name: string) {
 
 export function getCookieValue(response: LightMyRequestResponse, name: string) {
   const cookie = findCookie(response, name)
-  
+
   if (!cookie) {
     throw new Error(`Cookie ${name} was not set`)
   }

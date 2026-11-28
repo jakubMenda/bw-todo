@@ -25,7 +25,7 @@ export default async function setup() {
   await recreateDatabase(testDatabaseUrl)
 
   const { database, pool } = createDatabase(testDatabaseUrl)
-  
+
   try {
     await migrate(database, { migrationsFolder: "./drizzle" })
   } finally {

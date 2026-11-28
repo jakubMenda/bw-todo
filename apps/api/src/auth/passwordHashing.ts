@@ -39,7 +39,7 @@ export function parsePasswordHash(encodedHash: string): ParsedPasswordHash | und
 
   const [, memory, passes, parallelism, encodedSalt, encodedHashValue] = match
   const hash = Buffer.from(encodedHashValue ?? "", "base64url")
-  
+
   return {
     memory: Number(memory),
     passes: Number(passes),
@@ -73,6 +73,6 @@ export async function verifyPassword(password: string, encodedHash: string) {
 
   const { salt, hash, ...parameters } = parsedHash
   const candidateHash = await deriveHash(password, salt, parameters)
-  
+
   return candidateHash.length === hash.length && timingSafeEqual(candidateHash, hash)
 }

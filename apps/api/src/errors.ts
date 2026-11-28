@@ -14,6 +14,12 @@ export class UnauthorizedError extends ApplicationError {
   }
 }
 
+export class NotFoundError extends ApplicationError {
+  constructor(message: string) {
+    super(404, message)
+  }
+}
+
 export class ConflictError extends ApplicationError {
   constructor(message: string) {
     super(409, message)

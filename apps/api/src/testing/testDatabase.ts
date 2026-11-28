@@ -10,6 +10,6 @@ export function getTestDatabaseUrl() {
   if (!result.success) {
     throw new Error(`Invalid test environment:\n${z.prettifyError(result.error)}`)
   }
-  
+
   return result.data.TEST_DATABASE_URL
 }

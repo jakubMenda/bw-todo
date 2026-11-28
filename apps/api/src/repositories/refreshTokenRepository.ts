@@ -36,7 +36,7 @@ export function createRefreshTokenRepository(database: Database) {
 
     async findByTokenHash(tokenHash: string): Promise<RefreshToken | undefined> {
       const [row] = await database.select().from(refreshTokenTable).where(eq(refreshTokenTable.tokenHash, tokenHash))
-      
+
       return row && toRefreshToken(row)
     },
 
@@ -46,7 +46,7 @@ export function createRefreshTokenRepository(database: Database) {
         .set({ revokedAt })
         .where(and(eq(refreshTokenTable.id, id), isNull(refreshTokenTable.revokedAt)))
         .returning({ id: refreshTokenTable.id })
-        
+
       return revokedRows.length > 0
     },
 
