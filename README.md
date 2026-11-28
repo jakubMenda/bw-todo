@@ -11,7 +11,7 @@ Regarding the other technical decisions, rather than describing it one by one he
 
 ## Getting started
 
-Requirements: Docker with Docker Compose, Node.js and pnpm.
+Requirements: Docker with Docker Compose, Node.js and pnpm (12.24.0).
 
 1. Start the app:
    ```sh
