@@ -10,12 +10,25 @@ export class ApiError extends Error {
   }
 }
 
+type RequestOptions = {
+  method?: "GET" | "POST" | "PATCH" | "DELETE"
+  body?: unknown
+}
+
+function createRequestInit({ method = "GET", body }: RequestOptions): RequestInit {
+  if (body === undefined) {
+    return { method }
+  }
+
+  return { method, headers: { "content-type": "application/json" }, body: JSON.stringify(body) }
+}
+
 export async function fetchJson<Schema extends z.ZodType>(
   path: string,
   schema: Schema,
-  init?: RequestInit,
+  options: RequestOptions = {},
 ): Promise<z.output<Schema>> {
-  const response = await fetch(path, init)
+  const response = await fetch(path, createRequestInit(options))
 
   if (!response.ok) {
     throw new ApiError(response.status)

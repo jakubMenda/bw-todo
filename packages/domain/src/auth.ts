@@ -6,8 +6,8 @@ export const passwordMaximumLength = 128
 
 export const passwordSchema = z
   .string()
-  .min(passwordMinimumLength)
-  .max(passwordMaximumLength)
+  .min(passwordMinimumLength, `Password must be at least ${String(passwordMinimumLength)} characters`)
+  .max(passwordMaximumLength, `Password must be at most ${String(passwordMaximumLength)} characters`)
   .regex(/[a-z]/, "Password must contain a lowercase letter")
   .regex(/[A-Z]/, "Password must contain an uppercase letter")
   .regex(/[0-9]/, "Password must contain a digit")
@@ -22,7 +22,7 @@ export type SignUpRequest = z.infer<typeof signUpRequestSchema>
 
 export const signInRequestSchema = z.object({
   email: emailSchema,
-  password: z.string().min(1).max(passwordMaximumLength),
+  password: z.string().min(1, "Password is required").max(passwordMaximumLength),
 })
 
 export type SignInRequest = z.infer<typeof signInRequestSchema>
