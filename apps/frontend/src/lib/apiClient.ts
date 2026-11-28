@@ -72,6 +72,14 @@ async function fetchWithRefresh(path: string, requestInit: RequestInit) {
   return isRefreshed ? fetch(path, requestInit) : response
 }
 
+export async function fetchWithoutContent(path: string, options: RequestOptions = {}): Promise<void> {
+  const response = await fetchWithRefresh(path, createRequestInit(options))
+
+  if (!response.ok) {
+    throw new ApiError(response.status)
+  }
+}
+
 export async function fetchJson<Schema extends z.ZodType>(
   path: string,
   schema: Schema,
