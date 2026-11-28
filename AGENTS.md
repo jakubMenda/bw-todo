@@ -29,7 +29,7 @@ We will follow the Execution Plan defined @PLAN.md step by step with me reviewin
 ## Development Guidelines
 
 - Don't comment where not necessary
-- Avoid abbreviations in naming as much as possible. The names of variables & functions should be self-explanatory
+- Avoid abbreviations in naming as much as possible. The names of variables & functions should be self-explanatory. Exceptions are well-established abbreviations such as `app` and `config`
 - database tables and columns use snake_case, the code uses camelCase
 - Avoid jumping to conclusions. Back everything with numbers / tests or so. Where not possible or not viable or relevant, don't hide it, tell me
 - Use the latest packages. Use context7 for the latest docs. Before stating anything about a third-party device or API, read the relevant parts of the vendor's documentation, and say explicitly when the coverage was only partial.

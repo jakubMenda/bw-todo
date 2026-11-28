@@ -1,0 +1,13 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    init: true
+    ports:
+      - "127.0.0.1:3000:3000"
+    env_file: apps/api/.env
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/apps/api/node_modules

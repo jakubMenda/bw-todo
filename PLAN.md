@@ -9,8 +9,9 @@ Please do ask if anything feels vague or ambiguous. Whether any non-trivial arch
 ## To-Dos
 
 - [x] Set up the monorepo skeleton (root package.json with pinned pnpm, pnpm-workspace.yaml, turbo.json, .gitignore, .nvmrc with Node 26.13.1, base tsconfig) and global Prettier
-- [ ] (API) Set up API with Fastify. The API should run on localhost:3000 and only have one unprotected endpoint at this point - GET /health. Let's set up swagger so that the endpoint is callable from browser. All through a docker-compose file with this API as a sole container so far.
-- [ ] Set up a common shared ESLint config, extend it in the API and add commands to run to check & format code
+- [x] (API) Set up API with Fastify. The API should run on localhost:3000 and only have one unprotected endpoint at this point - GET /health. Let's set up swagger so that the endpoint is callable from browser. All through a docker-compose file with this API as a sole container so far.
+- [ ] (API) Set up global logging - structured logging through Fastify's built-in pino logger, human-readable output in development (pino-pretty), request logging with a request id (also returned in a response header) and redaction of sensitive data (Authorization header, cookies, passwords, tokens).
+- [ ] Set up a common shared ESLint config, extend it in the API and add commands to run to check & format code. Unused variables are reported as an error.
 - [ ] (API) Set up vitest and test the health EP
 - [ ] Set up the local postgres database in docker-compose.yml and hook it up from the API using drizzle. Add a new pnpm script for running the drizzle migrations and a separate one-off docker-compose service that runs them before the API starts.
 - [ ] (API) Add first database table through drizzle schema & migration - a user. It should contain id, email, password_hash and created_at timestamp.
