@@ -7,7 +7,8 @@
     "node": ">=26.13.1"
   },
   "scripts": {
-    "dev": "docker compose up --build --renew-anon-volumes",
+    "prepare:env": "node scripts/prepareEnvironment.js",
+    "dev": "pnpm prepare:env && docker compose up --build --renew-anon-volumes",
     "logs:api": "docker compose logs --follow --tail 100 --no-log-prefix api",
     "logs:frontend": "docker compose logs --follow --tail 100 --no-log-prefix frontend",
     "db:generate": "docker compose run --rm --no-deps migrate pnpm --filter @bw-todo/api db:generate",

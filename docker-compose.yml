@@ -54,8 +54,12 @@ services:
       dockerfile: apps/frontend/Dockerfile
     image: bw-todo-frontend-dev
     init: true
+    env_file: apps/frontend/.env
     ports:
       - "127.0.0.1:3001:3001"
+    depends_on:
+      api:
+        condition: service_started
     volumes:
       - .:/app
       - /app/node_modules

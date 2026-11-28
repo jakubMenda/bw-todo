@@ -4,21 +4,18 @@ Assignment for an interview - a simple todo app
 
 ## Getting started
 
-Requirements: Docker with Docker Compose, pnpm.
+Requirements: Docker with Docker Compose, Node.js and pnpm.
 
-1. Create the environment files:
-   ```sh
-   cp .env.example .env
-   cp apps/api/.env.example apps/api/.env
-   ```
-   If port 5432 is already taken on your machine, change `POSTGRES_HOST_PORT` in `.env`.
-   Replace `JWT_SECRET` in `apps/api/.env` with a random value, for example from `openssl rand -base64 48`.
-2. Start the app:
+1. Start the app:
    ```sh
    pnpm dev
    ```
-   Without pnpm on your machine, run `docker compose up --build --renew-anon-volumes` instead.
-3. Open the app at http://localhost:3001 and the API documentation at http://localhost:3000/api/docs
+   On the first run, this creates the `.env` files from their `.env.example` templates (`.env`, `apps/api/.env` and `apps/frontend/.env`) with a random `JWT_SECRET`. Existing `.env` files are never overwritten. You can also run this step alone with `pnpm prepare:env`.
+2. Open the app at http://localhost:3001 and the API documentation at http://localhost:3000/api/docs
+
+If port 5432 is already taken on your machine, change `POSTGRES_HOST_PORT` in `.env`.
+
+Without Node.js and pnpm on your machine, copy the three `.env.example` files to `.env` yourself, set `JWT_SECRET` in `apps/api/.env` to a random value (for example from `openssl rand -base64 48`) and run `docker compose up --build --renew-anon-volumes`.
 
 Changes in `apps/api/src`, `apps/frontend/src` and `packages/*` reload automatically. Stop the app with `Ctrl+C`.
 

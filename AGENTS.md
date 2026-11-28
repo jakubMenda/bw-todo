@@ -44,7 +44,8 @@ We will follow the Execution Plan defined @PLAN.md step by step with me reviewin
 
 # Commands
 
-- `pnpm dev` - build and start all containers with hot reload
+- `pnpm dev` - create missing .env files (`pnpm prepare:env`), then build and start all containers with hot reload
+- `pnpm prepare:env` - create the missing .env files from their .env.example templates (never overwrites existing ones, generates JWT_SECRET)
 - `pnpm logs:api` - follow the API container logs
 - `pnpm format` / `pnpm format:check` - format / check formatting with Prettier
 - `pnpm logs:frontend` - follow the frontend container logs
