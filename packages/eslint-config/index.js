@@ -25,7 +25,7 @@ export const baseConfig = defineConfig([
     },
   },
   {
-    files: ["**/*.js"],
+    files: ["**/*.{js,mjs,cjs}"],
     extends: [tseslint.configs.disableTypeChecked],
   },
   prettierConfig,

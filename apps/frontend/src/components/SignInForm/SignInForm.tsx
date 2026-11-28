@@ -1,12 +1,12 @@
 "use client"
 
-import type { FormEvent } from "react"
+import type { SubmitEvent } from "react"
 import { Button } from "@/components/Button/Button"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/Card/Card"
 import { Input } from "@/components/Input/Input"
 import { Label } from "@/components/Label/Label"
 
-function preventSubmission(event: FormEvent<HTMLFormElement>) {
+function preventSubmission(event: SubmitEvent<HTMLFormElement>) {
   event.preventDefault()
 }
 
