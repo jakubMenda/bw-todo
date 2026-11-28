@@ -33,5 +33,6 @@ Please do ask if anything feels vague or ambiguous. Whether any non-trivial arch
 - [ ] Write the technical decisions section of the README - what was decided and why (monorepo & packages, Fastify, drizzle & migrations, authentication with JWT + refresh token rotation in HttpOnly SameSite=Strict cookies, password hashing, error handling, testing against a real database, docker setup).
 - [ ] Use Code review plugin to go through all of the code we've done so far. Focus on security.
 - [ ] Let's discuss pros & cons of using classes for services & repositories instead of factories
-- [ ] (Frontend) Include some fancy animations for the todo list - mainly when deleting an item. Lookup some lightweight and standard lib for this, dont do this manually.
+- [ ] (Frontend) Include some fancy animations for the todo list - mainly when deleting an item. Lookup some lightweight and standard lib for this, dont do this manually. Add optimistic update on delete.
 - [ ] (API) Add rate limiting to the authentication endpoints (sign-in, sign-up, refresh-token) with @fastify/rate-limit to slow down brute-force and credential stuffing attempts.
+- [ ] (Frontend) Make overview clickable (takes you to the relevant tab)

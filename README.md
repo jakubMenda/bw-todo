@@ -2,6 +2,13 @@
 
 Assignment for an interview - a simple todo app
 
+## Technical Decisions
+Probably the most important decision: All this could have been achieved in much less time using a single app (next.js for instance), no need for fastify server or packages. I know that, and this is an overkill for a ToDo app :D
+
+The aim was simply to give you an idea how I'd work on a bigger project rather than doing it fastest as I could.
+
+Regarding the other technical decisions, rather than describing it one by one here, I recommend checking (1) AGENTS.md in root, (2) AGENTS.md in each app separately and (3) PLAN.md in root. Most of the architectural decisions is reflected there - happy to talk more about the rest.
+
 ## Getting started
 
 Requirements: Docker with Docker Compose, Node.js and pnpm.
