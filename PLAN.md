@@ -1,0 +1,19 @@
+# Execution Plan
+
+## Brief
+
+Read this as a To-Do list. We'll move through this and execute one by one, with each point being reviewed & tested by me. Only then check it and move on.
+
+Please do ask if anything feels vague or ambiguous. Whether any non-trivial architecture decision needs to be made, consult it with me.
+
+## To-Dos
+
+- [ ] Set up global Prettier
+- [ ] (API) Set up API with Fastify. The API should run on localhost:3000 and only have one unprotected endpoint at this point - GET /health. Let's set up swagger so that the endpoint is callable from browser. All through a docker-compose file with this API as a sole container so far.
+- [ ] Set up the eslint for API and add commands to run to check & format code
+- [ ] (API) Set up vitest and test the health EP
+- [ ] Set up the local postgres database in docker-compose.yml and hook it up from the API using drizzle. Add a new pnpm script for running the drizzle migrations.
+- [ ] (API) Add first database table through drizzle schema & migration - a user. It should contain id, email, password_hash and created_at timestamp.
+- [ ] (API) Let's implement JWT authentication with refresh strategy. I want the refresh token to be long lived (say 7 days) but the auth token should only live for 5 minutes. Implement the new refresh_token table with all its requirements (id, reference to user, token_hash, timestamps, etc.). Let me approve the schema before creating. Let's create five new endpoints - POST /auth/sign-up, POST /auth/sign-in, POST /auth/refresh-token, POST /auth/sign-out and protected GET /users/me. You probably get the point. Do ask if anything is not clear enough. Furthermore, I want both tokens to be set as a cookie; but be aware of possible CSRF - set SameSite=Strict on both cookies. Protected routes throw 401 (which is then handled by frontend and the token gets refreshed). The token should encode basic user data and we should be able to decode and use the data in protected requests easily. Needless to say, the data layer is handled through drizzle UserRepository.
+- [ ] (API) Add tasks to the schema with all relevant columns - id, name, description, priority, timestamps, etc... Create a drizzle repository for tasks with relevant methods and then all relevant /tasks endpoints (all protected) - POST /, GET / (fetches tasks for a given user only), GET /:id (if the task is not my, throw 404 not 403 nor 401), PATCH /:id and DELETE /:id (similarly with the 404).
+... To be continued
