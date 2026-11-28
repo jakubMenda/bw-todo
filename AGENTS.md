@@ -49,7 +49,7 @@ We will follow the Execution Plan defined @PLAN.md step by step with me reviewin
 - `docker compose exec api pnpm lint` / `docker compose exec api pnpm lint:fix` - lint / lint and autofix inside the running API container
 - `docker compose exec api pnpm check-types` - type check inside the running API container
 - `docker compose exec api pnpm test` - run the tests inside the running API container
-- `pnpm db:generate` - generate a new migration from the drizzle schema changes
+- `pnpm db:generate --name=<migration_name>` - generate a new migration from the drizzle schema changes
 - `pnpm db:migrate` - apply pending migrations (also runs automatically on `pnpm dev` through the `migrate` service)
 
 # Other

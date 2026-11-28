@@ -11,6 +11,7 @@ x-api-base: &api-base
     - .:/app
     - /app/node_modules
     - /app/apps/api/node_modules
+    - /app/packages/domain/node_modules
     - /app/packages/eslint-config/node_modules
 
 services:

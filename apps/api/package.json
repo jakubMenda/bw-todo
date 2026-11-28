@@ -13,6 +13,7 @@
     "db:migrate": "drizzle-kit migrate"
   },
   "dependencies": {
+    "@bw-todo/domain": "workspace:*",
     "@fastify/swagger": "9.9.5",
     "@fastify/swagger-ui": "6.1.5",
     "drizzle-orm": "0.45.4",

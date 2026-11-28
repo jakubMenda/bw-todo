@@ -8,6 +8,13 @@
       "when": 1795870856829,
       "tag": "0000_init",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795871788570,
+      "tag": "0001_create_user_table",
+      "breakpoints": true
     }
   ]
 }

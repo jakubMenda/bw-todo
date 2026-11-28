@@ -1,0 +1,19 @@
+{
+  "name": "@bw-todo/domain",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@bw-todo/eslint-config": "workspace:*",
+    "eslint": "10.15.0",
+    "typescript": "6.0.3"
+  }
+}
