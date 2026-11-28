@@ -11,8 +11,16 @@ export type TaskStatus = z.infer<typeof taskStatusSchema>
 export const taskNameMaximumLength = 200
 export const taskDescriptionMaximumLength = 2000
 
-const taskNameSchema = z.string().trim().min(1).max(taskNameMaximumLength)
-const taskDescriptionSchema = z.string().trim().max(taskDescriptionMaximumLength)
+export const taskNameSchema = z
+  .string()
+  .trim()
+  .min(1, "Name is required")
+  .max(taskNameMaximumLength, `Name must be at most ${String(taskNameMaximumLength)} characters`)
+
+export const taskDescriptionSchema = z
+  .string()
+  .trim()
+  .max(taskDescriptionMaximumLength, `Description must be at most ${String(taskDescriptionMaximumLength)} characters`)
 const isoDateSchema = z.iso.date()
 
 export const taskSchema = z.object({

@@ -1,6 +1,6 @@
 import type { Task } from "@bw-todo/domain"
 import { describe, expect, it } from "vitest"
-import { calculateTotalPages, toPageWindow, toTaskChanges } from "./taskService"
+import { calculateTotalPages, isDueDateAllowed, toPageWindow, toTaskChanges } from "./taskService"
 
 const currentDate = new Date("2026-06-15T12:00:00.000Z")
 
@@ -59,5 +59,24 @@ describe("calculateTotalPages", () => {
     [21, 20, 2],
   ])("returns %i items in pages of %i as %i pages", (totalCount, pageSize, expectedPages) => {
     expect(calculateTotalPages(totalCount, pageSize)).toBe(expectedPages)
+  })
+})
+
+describe("isDueDateAllowed", () => {
+  it.each([
+    ["no due date", null, true],
+    ["a future date", "2026-06-20", true],
+    ["today in UTC", "2026-06-15", true],
+    ["yesterday in UTC, which can still be today west of UTC", "2026-06-14", true],
+    ["two days ago", "2026-06-13", false],
+  ])("allows %s: %s -> %s", (_description, dueDate, expected) => {
+    expect(isDueDateAllowed(dueDate, currentDate)).toBe(expected)
+  })
+
+  it("uses the UTC calendar day right after midnight UTC", () => {
+    const justAfterMidnight = new Date("2026-06-15T00:30:00.000Z")
+
+    expect(isDueDateAllowed("2026-06-14", justAfterMidnight)).toBe(true)
+    expect(isDueDateAllowed("2026-06-13", justAfterMidnight)).toBe(false)
   })
 })

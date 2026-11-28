@@ -9,7 +9,8 @@ import {
   type UpdateTaskRequest,
 } from "@bw-todo/domain"
 import { toIsoDateInUtc } from "@bw-todo/utils"
-import { NotFoundError } from "../errors"
+import { subDays } from "date-fns"
+import { BadRequestError, NotFoundError } from "../errors"
 import type { TaskChanges, TaskRepository } from "../repositories/taskRepository"
 
 export type TaskServiceDependencies = {
@@ -18,6 +19,7 @@ export type TaskServiceDependencies = {
 }
 
 const taskNotFoundMessage = "Task not found"
+const dueDateInPastMessage = "Due date can't be in the past"
 
 export function toTaskChanges(request: UpdateTaskRequest, existingTask: Task, currentDate: Date): TaskChanges {
   const { isDone, ...fields } = request
@@ -29,6 +31,14 @@ export function toTaskChanges(request: UpdateTaskRequest, existingTask: Task, cu
   const completedAt = isDone ? (existingTask.completedAt ?? currentDate) : null
 
   return { ...fields, completedAt }
+}
+
+export function getEarliestAllowedDueDate(currentDate: Date) {
+  return toIsoDateInUtc(subDays(currentDate, 1))
+}
+
+export function isDueDateAllowed(dueDate: string | null, currentDate: Date) {
+  return dueDate === null || dueDate >= getEarliestAllowedDueDate(currentDate)
 }
 
 export function toPageWindow(page: number, pageSize: number) {
@@ -56,6 +66,12 @@ export function createTaskService({ taskRepository, currentDate }: TaskServiceDe
 
   return {
     async create(userId: string, request: CreateTaskRequest): Promise<TaskResponse> {
+      const isDueDateValid = isDueDateAllowed(request.dueDate, currentDate())
+
+      if (!isDueDateValid) {
+        throw new BadRequestError(dueDateInPastMessage)
+      }
+
       const task = await taskRepository.create({ userId, ...request })
 
       return toTaskResponse(task, getToday())

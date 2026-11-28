@@ -38,6 +38,12 @@
   --color-card: var(--card);
   --color-foreground: var(--foreground);
   --color-background: var(--background);
+  --color-priority-low: var(--priority-low);
+  --color-priority-low-foreground: var(--priority-low-foreground);
+  --color-priority-medium: var(--priority-medium);
+  --color-priority-medium-foreground: var(--priority-medium-foreground);
+  --color-priority-high: var(--priority-high);
+  --color-priority-high-foreground: var(--priority-high-foreground);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -72,6 +78,12 @@
   --chart-4: oklch(0.75 0.11 60);
   --chart-5: oklch(0.5 0.07 240);
   --radius: 1rem;
+  --priority-low: oklch(0.86 0.08 165);
+  --priority-low-foreground: oklch(0.35 0.07 165);
+  --priority-medium: oklch(0.87 0.11 85);
+  --priority-medium-foreground: oklch(0.4 0.08 70);
+  --priority-high: oklch(0.78 0.12 25);
+  --priority-high-foreground: oklch(0.38 0.11 25);
   --sidebar: oklch(0.96 0.02 85);
   --sidebar-foreground: oklch(0.3 0.045 250);
   --sidebar-primary: oklch(0.8 0.075 230);

@@ -23,3 +23,7 @@ export const signUpErrorMessages: MessagesByStatus = {
   400: "Please check the email and password you entered.",
   409: "An account with this email already exists.",
 }
+
+export const taskMutationErrorMessages: MessagesByStatus = {
+  400: "Please check the task details you entered.",
+}

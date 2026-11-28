@@ -92,6 +92,24 @@ describe("task router", () => {
       expect(task).toMatchObject({ description: "Before the 20th", priority: "HIGH", dueDate: tomorrow })
     })
 
+    it("accepts today and yesterday in UTC as the due date", async () => {
+      expect((await request(aliceToken, "POST", "/api/tasks", { name: "Today", dueDate: today })).statusCode).toBe(201)
+      expect(
+        (await request(aliceToken, "POST", "/api/tasks", { name: "Yesterday", dueDate: yesterday })).statusCode,
+      ).toBe(201)
+    })
+
+    it("responds 400 for a due date further in the past", async () => {
+      const response = await request(aliceToken, "POST", "/api/tasks", { name: "Too late", dueDate: "2026-06-13" })
+
+      expect(response.statusCode).toBe(400)
+      expect(response.json()).toStrictEqual({
+        statusCode: 400,
+        error: "Bad Request",
+        message: "Due date can't be in the past",
+      })
+    })
+
     it.each([
       ["an empty name", { name: "   " }],
       ["a name over 200 characters", { name: "a".repeat(201) }],

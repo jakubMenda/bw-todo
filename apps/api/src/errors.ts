@@ -8,6 +8,12 @@ export class ApplicationError extends Error {
   }
 }
 
+export class BadRequestError extends ApplicationError {
+  constructor(message: string) {
+    super(400, message)
+  }
+}
+
 export class UnauthorizedError extends ApplicationError {
   constructor(message = "Unauthorized") {
     super(401, message)
