@@ -9,6 +9,8 @@
   "scripts": {
     "dev": "docker compose up --build --renew-anon-volumes",
     "logs:api": "docker compose logs --follow --tail 100 --no-log-prefix api",
+    "db:generate": "docker compose run --rm --no-deps migrate pnpm --filter @bw-todo/api db:generate",
+    "db:migrate": "docker compose run --rm migrate",
     "lint": "turbo run lint",
     "lint:fix": "turbo run lint:fix",
     "check-types": "turbo run check-types",

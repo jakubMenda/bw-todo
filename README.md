@@ -6,10 +6,12 @@ Assignment for an interview - a simple todo app
 
 Requirements: Docker with Docker Compose, pnpm.
 
-1. Create the environment file:
+1. Create the environment files:
    ```sh
+   cp .env.example .env
    cp apps/api/.env.example apps/api/.env
    ```
+   If port 5432 is already taken on your machine, change `POSTGRES_HOST_PORT` in `.env`.
 2. Start the app:
    ```sh
    pnpm dev
@@ -20,3 +22,5 @@ Requirements: Docker with Docker Compose, pnpm.
 Changes in `apps/api/src` reload automatically. Stop the app with `Ctrl+C`.
 
 To follow the API logs from another terminal, run `pnpm logs:api`.
+
+Database migrations run automatically on start. The database is reachable from your machine at `localhost:5432` (or `POSTGRES_HOST_PORT`) with the credentials from `.env`.

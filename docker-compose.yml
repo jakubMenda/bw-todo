@@ -1,14 +1,49 @@
+x-api-base: &api-base
+  build:
+    context: .
+    dockerfile: apps/api/Dockerfile
+  image: bw-todo-api-dev
+  init: true
+  env_file: apps/api/.env
+  environment:
+    DATABASE_URL: postgres://${POSTGRES_USER:?missing in .env}:${POSTGRES_PASSWORD:?missing in .env}@postgres:5432/${POSTGRES_DB:?missing in .env}
+  volumes:
+    - .:/app
+    - /app/node_modules
+    - /app/apps/api/node_modules
+    - /app/packages/eslint-config/node_modules
+
 services:
+  postgres:
+    image: postgres:19.0-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?missing in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?missing in .env}
+      POSTGRES_DB: ${POSTGRES_DB:?missing in .env}
+    ports:
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready --username=$${POSTGRES_USER} --dbname=$${POSTGRES_DB}"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+
+  migrate:
+    <<: *api-base
+    command: ["pnpm", "--filter", "@bw-todo/api", "db:migrate"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
   api:
-    build:
-      context: .
-      dockerfile: apps/api/Dockerfile
-    init: true
+    <<: *api-base
     ports:
       - "127.0.0.1:3000:3000"
-    env_file: apps/api/.env
-    volumes:
-      - .:/app
-      - /app/node_modules
-      - /app/apps/api/node_modules
-      - /app/packages/eslint-config/node_modules
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  postgres-data:

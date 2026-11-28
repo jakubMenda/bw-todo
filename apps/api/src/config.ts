@@ -5,6 +5,7 @@ const environmentSchema = z.object({
   PORT: z.coerce.number().int().min(1).max(65535).default(3000),
   LOG_LEVEL: z.enum(["fatal", "error", "warn", "info", "debug", "trace", "silent"]).default("info"),
   LOG_FORMAT: z.enum(["json", "pretty"]).default("json"),
+  DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }),
 })
 
 export type Config = {
@@ -12,6 +13,7 @@ export type Config = {
   port: number
   logLevel: z.infer<typeof environmentSchema>["LOG_LEVEL"]
   logFormat: z.infer<typeof environmentSchema>["LOG_FORMAT"]
+  databaseUrl: string
 }
 
 export function parseConfig(environment: Record<string, string | undefined>): Config {
@@ -24,5 +26,6 @@ export function parseConfig(environment: Record<string, string | undefined>): Co
     port: result.data.PORT,
     logLevel: result.data.LOG_LEVEL,
     logFormat: result.data.LOG_FORMAT,
+    databaseUrl: result.data.DATABASE_URL,
   }
 }
