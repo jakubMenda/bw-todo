@@ -1,0 +1,21 @@
+export class ApplicationError extends Error {
+  readonly statusCode: number
+
+  constructor(statusCode: number, message: string) {
+    super(message)
+    this.name = new.target.name
+    this.statusCode = statusCode
+  }
+}
+
+export class UnauthorizedError extends ApplicationError {
+  constructor(message = "Unauthorized") {
+    super(401, message)
+  }
+}
+
+export class ConflictError extends ApplicationError {
+  constructor(message: string) {
+    super(409, message)
+  }
+}

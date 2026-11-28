@@ -1,10 +1,16 @@
 import { buildApp } from "./app"
 import { parseConfig } from "./config"
 import { createDatabase, verifyDatabaseConnection } from "./database/database"
+import { createRefreshTokenRepository } from "./repositories/refreshTokenRepository"
+import { createUserRepository } from "./repositories/userRepository"
 
 const config = parseConfig(process.env)
 const { database, pool } = createDatabase(config.databaseUrl)
-const app = await buildApp(config)
+const app = await buildApp({
+  config,
+  userRepository: createUserRepository(database),
+  refreshTokenRepository: createRefreshTokenRepository(database),
+})
 
 app.addHook("onClose", async () => {
   await pool.end()

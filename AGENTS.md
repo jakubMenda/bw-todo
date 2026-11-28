@@ -20,7 +20,7 @@ We will follow the Execution Plan defined @PLAN.md step by step with me reviewin
 - packages directory contains code shared by the apps and reused across the codebase. Packages export TypeScript source directly (no build step) and the apps consume them as workspace dependencies. TypeScript is executed through tsx
 - packages/domain is domain related code - mainly zod schemas, types and domain helpers shared across the codebase
 - packages/utils are shared domain agnostic helpers
-- apps/api is the Fastify API, running on localhost:3000
+- apps/api is the Fastify API, running on localhost:3000. All API routes are prefixed with /api (docs at /api/docs), so the paths the browser sees through the frontend rewrite match the API paths (needed for the refresh token cookie path)
 - apps/api is communicating to a postgres database set up through docker-compose.yml
 - Database migrations run in a separate one-off docker-compose service before the API starts
 - apps/frontend is Next.js frontend, running on localhost:3001. It reaches the API through a Next.js rewrite rule, so the browser only talks to a single origin (no CORS)
@@ -35,6 +35,7 @@ We will follow the Execution Plan defined @PLAN.md step by step with me reviewin
 - Use the latest packages. Use context7 for the latest docs. Before stating anything about a third-party device or API, read the relevant parts of the vendor's documentation, and say explicitly when the coverage was only partial.
 - Keep the functions pure wherever possible. Try avoiding object mutation as much as possible (with exceptions such as array.push in for loops). Avoid functions with side effects. To achieve that, use the modern JavaScript APIs such as .toSorted() rather than .sort(), etc.
 - Avoid large function complexities unless atomicity is essential. Where possible and relevant, decompose bigger functions into smaller reusable pieces. Avoid nested ternaries.
+- Don't put function calls (especially awaited ones) directly into conditions. Assign the result to a well-named constant first and use that in the condition (e.g. `const isPasswordValid = await verifyPassword(...)` then `if (!isPasswordValid)`)
 - Always ask before database schema change or dependency install
 - Never commit on your own. After I review and approve a To-Do, either I commit it or I explicitly ask you to
 - Commit directly to main (no feature branches or worktrees), in small commits - one per reviewed To-Do from PLAN.md

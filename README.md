@@ -12,12 +12,13 @@ Requirements: Docker with Docker Compose, pnpm.
    cp apps/api/.env.example apps/api/.env
    ```
    If port 5432 is already taken on your machine, change `POSTGRES_HOST_PORT` in `.env`.
+   Replace `JWT_SECRET` in `apps/api/.env` with a random value, for example from `openssl rand -base64 48`.
 2. Start the app:
    ```sh
    pnpm dev
    ```
    Without pnpm on your machine, run `docker compose up --build --renew-anon-volumes` instead.
-3. Open the API documentation at http://localhost:3000/docs
+3. Open the API documentation at http://localhost:3000/api/docs
 
 Changes in `apps/api/src` reload automatically. Stop the app with `Ctrl+C`.
 

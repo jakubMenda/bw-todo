@@ -6,6 +6,8 @@ const environmentSchema = z.object({
   LOG_LEVEL: z.enum(["fatal", "error", "warn", "info", "debug", "trace", "silent"]).default("info"),
   LOG_FORMAT: z.enum(["json", "pretty"]).default("json"),
   DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }),
+  JWT_SECRET: z.string().min(32),
+  COOKIE_SECURE: z.stringbool(),
 })
 
 export type Config = {
@@ -14,6 +16,8 @@ export type Config = {
   logLevel: z.infer<typeof environmentSchema>["LOG_LEVEL"]
   logFormat: z.infer<typeof environmentSchema>["LOG_FORMAT"]
   databaseUrl: string
+  jwtSecret: string
+  cookieSecure: boolean
 }
 
 export function parseConfig(environment: Record<string, string | undefined>): Config {
@@ -27,5 +31,7 @@ export function parseConfig(environment: Record<string, string | undefined>): Co
     logLevel: result.data.LOG_LEVEL,
     logFormat: result.data.LOG_FORMAT,
     databaseUrl: result.data.DATABASE_URL,
+    jwtSecret: result.data.JWT_SECRET,
+    cookieSecure: result.data.COOKIE_SECURE,
   }
 }

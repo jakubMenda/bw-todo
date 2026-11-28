@@ -10,6 +10,18 @@ export const userSchema = z.object({
 
 export type User = z.infer<typeof userSchema>
 
+export const userResponseSchema = z.object({
+  id: z.uuid(),
+  email: z.string(),
+  createdAt: z.iso.datetime(),
+})
+
+export type UserResponse = z.infer<typeof userResponseSchema>
+
+export function toUserResponse(user: User): UserResponse {
+  return { id: user.id, email: user.email, createdAt: user.createdAt.toISOString() }
+}
+
 export const userWithPasswordHashSchema = userSchema.extend({
   passwordHash: z.string().min(1),
 })

@@ -14,8 +14,11 @@
   },
   "dependencies": {
     "@bw-todo/domain": "workspace:*",
+    "@fastify/cookie": "11.1.5",
+    "@fastify/jwt": "10.2.9",
     "@fastify/swagger": "9.9.5",
     "@fastify/swagger-ui": "6.1.5",
+    "date-fns": "4.4.0",
     "drizzle-orm": "0.45.4",
     "fastify": "5.12.8",
     "fastify-type-provider-zod": "7.0.0",

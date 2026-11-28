@@ -15,6 +15,13 @@
       "when": 1795871788570,
       "tag": "0001_create_user_table",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795872946926,
+      "tag": "0002_create_refresh_token_table",
+      "breakpoints": true
     }
   ]
 }
