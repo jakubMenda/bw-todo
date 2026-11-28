@@ -1,7 +1,8 @@
 # Frontend
 
 ## Architecture & main packages
-- Next.js (Typescript)
+- Next.js (Typescript), running on localhost:3001
+- API calls go through a Next.js rewrite rule to the API, so the browser stays same-origin (no CORS)
 - shadcn/ui
 - tailwind
 - tanstack-react-query

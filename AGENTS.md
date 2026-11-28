@@ -13,24 +13,28 @@ We will follow the Execution Plan defined @PLAN.md step by step with me reviewin
 ## Project Structure & Architecture
 
 - We're only running this app locally, all wrapped up in docker containers orchestrated by docker-compose.yml
-- pnpm workspaces monorepo with turbo as the task runner
-- packages directory contains code shared by the apps and reused across the codebase. Packages export TypeScript source directly (no build step) and the apps consume them as workspace dependencies
+- The containers are a dev setup with hot reload (source mounted into the containers)
+- Node 26.13.1 (LTS), run inside the Docker containers. The version is pinned in the Dockerfiles and in .nvmrc
+- pnpm workspaces monorepo with turbo as the task runner. pnpm version is pinned through the `packageManager` field in the root package.json (corepack is not shipped with Node 26, so pnpm is installed explicitly in the Dockerfiles)
+- packages directory contains code shared by the apps and reused across the codebase. Packages export TypeScript source directly (no build step) and the apps consume them as workspace dependencies. TypeScript is executed through tsx
 - packages/domain is domain related code - mainly zod schemas, types and domain helpers shared across the codebase
 - packages/utils are shared domain agnostic helpers
-- apps/api is the Fastify API
+- apps/api is the Fastify API, running on localhost:3000
 - apps/api is communicating to a postgres database set up through docker-compose.yml
-- apps/frontend is Next.js frontend
+- Database migrations run in a separate one-off docker-compose service before the API starts
+- apps/frontend is Next.js frontend, running on localhost:3001. It reaches the API through a Next.js rewrite rule, so the browser only talks to a single origin (no CORS)
+- ESLint uses a common shared config which the apps extend
 
 ## Development Guidelines
 - Don't comment where not necessary
 - Avoid abbreviations in naming as much as possible. The names of variables & functions should be self-explanatory
 - database tables and columns use snake_case, the code uses camelCase
 - Avoid jumping to conclusions. Back everything with numbers / tests or so. Where not possible or not viable or relevant, don't hide it, tell me
-- Use the latest packages. Use context7 for the latest docs. Before stating anything about a third-party device or API, read the vendor's whole documentation.
+- Use the latest packages. Use context7 for the latest docs. Before stating anything about a third-party device or API, read the relevant parts of the vendor's documentation, and say explicitly when the coverage was only partial.
 - Keep the functions pure wherever possible. Try avoiding object mutation as much as possible (with exceptions such as array.push in for loops). Avoid functions with side effects. To achieve that, use the modern JavaScript APIs such as .toSorted() rather than .sort(), etc.
 - Avoid large function complexities unless atomicity is essential. Where possible and relevant, decompose bigger functions into smaller reusable pieces. Avoid nested ternaries.
 - Always ask before database schema change or dependency install
-- Don't commit changes, always let me review
+- Never commit on your own. After I review and approve a To-Do, either I commit it or I explicitly ask you to
 - Commit directly to main (no feature branches or worktrees), in small commits - one per reviewed To-Do from PLAN.md
 - Use pnpm
 - Linting with ESLint, formatting with Prettier

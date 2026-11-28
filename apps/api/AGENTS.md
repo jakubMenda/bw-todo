@@ -1,7 +1,7 @@
 # API
 
 ## Architecture & main packages
-- The main technology is Fastify (Typescript)
+- The main technology is Fastify (Typescript), run through tsx (watch mode in the dev container)
 - The authentication is handled through a JWT token with a refresh strategy
 - Use vitest as test runner
 - zod for parsing (but keep in mind that most of the schemas will probably live under packages/domain)
