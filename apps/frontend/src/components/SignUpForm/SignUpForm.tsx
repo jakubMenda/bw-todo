@@ -8,6 +8,7 @@ import { Button } from "@/components/Button/Button"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/Card/Card"
 import { FormField } from "@/components/FormField/FormField"
 import { signUpFormSchema, type SignUpFormValues } from "@/lib/signUpFormSchema"
+import { routes } from "@/lib/routes"
 
 type SignUpFormProps = {
   onSubmit: (values: SignUpFormValues) => void
@@ -64,7 +65,7 @@ export function SignUpForm({ onSubmit, isSubmitting }: SignUpFormProps) {
           </Button>
           <p className="text-sm text-muted-foreground">
             Already have an account?{" "}
-            <Link href="/sign-in" className="font-medium text-foreground underline underline-offset-4">
+            <Link href={routes.signIn} className="font-medium text-foreground underline underline-offset-4">
               Sign in
             </Link>
           </p>

@@ -40,3 +40,5 @@ export const accessTokenPayloadSchema = z.object({
 })
 
 export type AccessTokenPayload = z.infer<typeof accessTokenPayloadSchema>
+
+export const signedInHintCookieName = "signedIn"

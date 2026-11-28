@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest"
+import { signedInHintCookieName } from "@bw-todo/domain"
 import { accessTokenCookieName, refreshTokenCookieName } from "../auth/authCookies"
 import type { Database } from "../database/database"
 import { refreshTokenTable } from "../database/schema"
@@ -68,6 +69,14 @@ describe("auth router", () => {
         sameSite: "Strict",
         maxAge: 604800,
       })
+    })
+
+    it("sets a non-HttpOnly signed-in hint cookie for page routing", async () => {
+      const response = await signUp()
+
+      const hintCookie = findCookie(response, signedInHintCookieName)
+      expect(hintCookie).toMatchObject({ value: "1", path: "/", sameSite: "Strict", maxAge: 604800 })
+      expect(hintCookie?.httpOnly).not.toBe(true)
     })
 
     it("signs the user in right away", async () => {
@@ -180,6 +189,7 @@ describe("auth router", () => {
       expect(response.statusCode).toBe(401)
       expect(findCookie(response, accessTokenCookieName)).toMatchObject({ value: "", maxAge: 0 })
       expect(findCookie(response, refreshTokenCookieName)).toMatchObject({ value: "", maxAge: 0, path: "/api/auth" })
+      expect(findCookie(response, signedInHintCookieName)).toMatchObject({ value: "", maxAge: 0, path: "/" })
     })
 
     it("responds 401 without a refresh token cookie", async () => {
@@ -202,6 +212,7 @@ describe("auth router", () => {
       expect(response.statusCode).toBe(204)
       expect(findCookie(response, accessTokenCookieName)).toMatchObject({ value: "", maxAge: 0 })
       expect(findCookie(response, refreshTokenCookieName)).toMatchObject({ value: "", maxAge: 0 })
+      expect(findCookie(response, signedInHintCookieName)).toMatchObject({ value: "", maxAge: 0 })
       expect((await refresh(refreshToken)).statusCode).toBe(401)
     })
 

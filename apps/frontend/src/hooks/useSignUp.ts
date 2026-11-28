@@ -5,6 +5,7 @@ import { toast } from "sonner"
 import { signUp } from "@/lib/authApi"
 import { getErrorMessage, signUpErrorMessages } from "@/lib/errorMessages"
 import { currentUserQueryKey } from "./useCurrentUser"
+import { routes } from "@/lib/routes"
 
 export function useSignUp() {
   const queryClient = useQueryClient()
@@ -14,7 +15,7 @@ export function useSignUp() {
     mutationFn: signUp,
     onSuccess: (user: UserResponse) => {
       queryClient.setQueryData(currentUserQueryKey, user)
-      router.push("/")
+      router.push(routes.home)
     },
     onError: (error) => {
       toast.error(getErrorMessage(error, signUpErrorMessages))

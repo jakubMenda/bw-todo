@@ -7,6 +7,7 @@ import { useForm } from "react-hook-form"
 import { Button } from "@/components/Button/Button"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/Card/Card"
 import { FormField } from "@/components/FormField/FormField"
+import { routes } from "@/lib/routes"
 
 type SignInFormProps = {
   onSubmit: (values: SignInRequest) => void
@@ -52,7 +53,7 @@ export function SignInForm({ onSubmit, isSubmitting }: SignInFormProps) {
           </Button>
           <p className="text-sm text-muted-foreground">
             New here?{" "}
-            <Link href="/sign-up" className="font-medium text-foreground underline underline-offset-4">
+            <Link href={routes.signUp} className="font-medium text-foreground underline underline-offset-4">
               Create an account
             </Link>
           </p>

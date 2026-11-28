@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { CurrentUserDetails } from "@/components/CurrentUserDetails/CurrentUserDetails"
 import { useCurrentUser } from "@/hooks/useCurrentUser"
+import { routes } from "@/lib/routes"
 
 export function CurrentUserContainer() {
   const { data: user, isPending, isError } = useCurrentUser()
@@ -15,7 +16,7 @@ export function CurrentUserContainer() {
     return (
       <p>
         You are not signed in.{" "}
-        <Link href="/sign-in" className="font-medium underline underline-offset-4">
+        <Link href={routes.signIn} className="font-medium underline underline-offset-4">
           Sign in
         </Link>
       </p>
