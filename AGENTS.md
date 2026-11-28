@@ -8,6 +8,7 @@ prohledávat podle textu. Nad seznamem je jednoduchý přehled: celkem, aktivní
 Aplikace i databáze musí běžet v kontejnerech. Jak je postavíte a spustíte, je na vás. V README popište, jak projekt spustit, jaká technická rozhodnutí jste udělali a proč. Hodnotíme hlavně strukturu a čitelnost kódu, bezpečnost, práci s databází a chování aplikace při chybách. Vzhled je druhořadý. Řešení odevzdejte jako odkaz na git repozitář s průběžnou historií commitů.
 
 ## Execution Plan
+
 We will follow the Execution Plan defined @PLAN.md step by step with me reviewing at every step
 
 ## Project Structure & Architecture
@@ -26,6 +27,7 @@ We will follow the Execution Plan defined @PLAN.md step by step with me reviewin
 - ESLint uses a common shared config which the apps extend
 
 ## Development Guidelines
+
 - Don't comment where not necessary
 - Avoid abbreviations in naming as much as possible. The names of variables & functions should be self-explanatory
 - database tables and columns use snake_case, the code uses camelCase
@@ -42,4 +44,5 @@ We will follow the Execution Plan defined @PLAN.md step by step with me reviewin
 # Commands
 
 # Other
+
 - Treat this (and all AGENTS.md) as a "living document". We'll be modifying it during the developments, always ask before proposing any modification.

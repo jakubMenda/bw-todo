@@ -1,0 +1,21 @@
+{
+  "name": "bw-todo",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.24.0",
+  "engines": {
+    "node": ">=26.13.1"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "check-types": "turbo run check-types",
+    "test": "turbo run test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "3.10.1",
+    "turbo": "2.11.13"
+  }
+}

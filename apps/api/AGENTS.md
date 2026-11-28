@@ -1,6 +1,7 @@
 # API
 
 ## Architecture & main packages
+
 - The main technology is Fastify (Typescript), run through tsx (watch mode in the dev container)
 - The authentication is handled through a JWT token with a refresh strategy
 - Use vitest as test runner
@@ -12,6 +13,7 @@
 - @fastify/swagger-ui
 
 ## Development Guidelines
+
 - Do separate data layer (repositories for data managing) and logical layer as much as possible (& viable)
 - Separate async calls from the business logic where possible & viable so that (1) the business logic is easily testable and (2) Error in third party call or something similar can be easily recognized
 - The changes to drizzle schema should be then handled by migrations (auto-generated where possible)
